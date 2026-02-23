@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Debug Request | djloop{% endblock %}
+
+{% block content %}
+  <section class="card">
+    <h2>Debug Request</h2>
+    <p>This view intentionally shows only safe request metadata for learning.</p>
+
+    <div class="debug-grid">
+      <div>
+        <h3>Basics</h3>
+        <ul>
+          <li><strong>Method:</strong> {{ method }}</li>
+          <li><strong>Path:</strong> {{ path }}</li>
+          <li><strong>Headers count:</strong> {{ headers_count }}</li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>GET Params</h3>
+        {% if get_params %}
+          <ul>
+            {% for key, value in get_params.items %}
+              <li><strong>{{ key }}:</strong> {{ value }}</li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p>No query parameters.</p>
+        {% endif %}
+      </div>
+
+      <div>
+        <h3>POST Keys</h3>
+        {% if post_keys %}
+          <ul>
+            {% for key in post_keys %}
+              <li>{{ key }}</li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p>No POST keys.</p>
+        {% endif %}
+      </div>
+
+      <div>
+        <h3>Header Keys</h3>
+        {% if header_keys %}
+          <ul>
+            {% for key in header_keys %}
+              <li>{{ key }}</li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p>No headers found.</p>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+{% endblock %}

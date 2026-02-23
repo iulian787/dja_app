@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Guestbook | djloop{% endblock %}
+
+{% block content %}
+  <section class="card">
+    <h2>Guestbook</h2>
+    <p>Leave a short message. This page demonstrates a POST form with validation.</p>
+
+    <form method="post" class="guestbook-form">
+      {% csrf_token %}
+
+      {% if form.non_field_errors %}
+        <div class="form-errors">{{ form.non_field_errors }}</div>
+      {% endif %}
+
+      <div class="form-row">
+        {{ form.name.label_tag }}
+        {{ form.name }}
+        {% if form.name.errors %}
+          <div class="field-errors">{{ form.name.errors }}</div>
+        {% endif %}
+      </div>
+
+      <div class="form-row">
+        {{ form.message.label_tag }}
+        {{ form.message }}
+        {% if form.message.errors %}
+          <div class="field-errors">{{ form.message.errors }}</div>
+        {% endif %}
+      </div>
+
+      <button type="submit">Sign guestbook</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>Recent Entries</h2>
+    {% if entries %}
+      <ul class="entries">
+        {% for entry in entries %}
+          <li>
+            <div class="entry-header">
+              <strong>{{ entry.name }}</strong>
+              <span class="entry-date">{{ entry.created_at|date:"Y-m-d H:i" }}</span>
+            </div>
+            <p>{{ entry.message }}</p>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No entries yet. Be the first!</p>
+    {% endif %}
+  </section>
+{% endblock %}

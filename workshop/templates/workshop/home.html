@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Home | djloop{% endblock %}
+
+{% block content %}
+  <section class="card">
+    <h2>Welcome</h2>
+    <p>This tiny project walks through the Django loop: URL → view → template → response.</p>
+  </section>
+
+  <section class="card">
+    <h2>The Django Loop (6 steps)</h2>
+    <ul>
+      <li>Browser sends a request to a URL.</li>
+      <li>Project <code>urls.py</code> routes the request to the app.</li>
+      <li>App <code>urls.py</code maps the URL to a view function.</li>
+      <li>The view reads data, talks to models/forms, and prepares context.</li>
+      <li>The view renders a template into HTML.</li>
+      <li>Django returns the response to the browser.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>Explore</h2>
+    <p>
+      Try the <a href="{% url 'workshop:guestbook' %}">Guestbook</a> form,
+      read <a href="{% url 'workshop:about' %}">About</a>,
+      or view the <a href="{% url 'workshop:debug_request' %}">Debug request</a> page.
+    </p>
+  </section>
+{% endblock %}

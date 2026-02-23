@@ -1,0 +1,142 @@
+:root {
+  --bg: #f6f4ef;
+  --ink: #1f1f1f;
+  --muted: #6d6a66;
+  --card: #ffffff;
+  --accent: #2b6cb0;
+  --border: #e0ddd7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Georgia", "Times New Roman", serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+.container {
+  width: min(960px, 92vw);
+  margin: 0 auto;
+}
+
+.site-header {
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  padding: 1.25rem 0;
+}
+
+.site-title {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.8rem;
+}
+
+.site-nav a {
+  margin-right: 1rem;
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.site-nav a:hover {
+  text-decoration: underline;
+}
+
+main {
+  padding: 2rem 0 3rem 0;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+}
+
+.guestbook-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.form-row label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.form-row input,
+.form-row textarea {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  font-family: inherit;
+}
+
+button {
+  width: fit-content;
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 0.65rem 1.2rem;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+.entries {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.entries li {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.entry-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.entry-date {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.field-errors,
+.form-errors {
+  color: #b00020;
+  font-size: 0.9rem;
+  margin-top: 0.35rem;
+}
+
+.debug-grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  background: var(--card);
+  padding: 1rem 0;
+  color: var(--muted);
+}
+
+@media (max-width: 600px) {
+  .entry-header {
+    flex-direction: column;
+  }
+}

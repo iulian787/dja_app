@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}About | djloop{% endblock %}
+
+{% block content %}
+  <section class="card">
+    <h2>Project vs App (Plain English)</h2>
+    <p>
+      The <strong>project</strong> is the overall configuration for your site: settings,
+      root URLs, and deployment entrypoints. In this repo, that is the <code>djloop/</code> package.
+    </p>
+    <p>
+      The <strong>app</strong> is a focused feature area inside the project. Our app is called
+      <code>workshop/</code>, and it holds models, views, templates, and URLs that power the pages.
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>Where to Look</h2>
+    <ul>
+      <li>Project package: <code>djloop/settings.py</code> and <code>djloop/urls.py</code></li>
+      <li>App package: <code>workshop/views.py</code>, <code>workshop/models.py</code>, and <code>workshop/urls.py</code></li>
+      <li>Templates: project-level <code>templates/base.html</code> and app templates in <code>workshop/templates/</code></li>
+    </ul>
+  </section>
+{% endblock %}
